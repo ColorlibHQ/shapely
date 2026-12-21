@@ -1,3 +1,7 @@
+= 1.3.8 =
+
+- Add Appearance → Share your site. Administrators can use a private code on the Colorlib form to submit, check or withdraw their site. WordPress sends nothing automatically.
+
 = 1.3.7 =
 * Pages using the Full Width, No Sidebar, Sidebar Left or Sidebar Right template now use the page layout. They were rendered as blog posts, with a date, category, author box and a grey placeholder image when there was no featured image.
 * Wide and full-width blocks no longer spill over the sidebar. On layouts with a sidebar -- the default for posts -- they covered it and ran off the edge of the screen; they now fill the content column.

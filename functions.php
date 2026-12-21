@@ -425,3 +425,5 @@ if ( class_exists( 'Shapely' ) ) {
 		0
 	);
 }
+
+require get_parent_theme_file_path( 'inc/showcase.php' );

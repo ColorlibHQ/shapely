@@ -2,7 +2,7 @@
 
 Theme Name: Shapely
 Theme URI: https://colorlib.com/wp/themes/shapely/
-Version: 1.3.7
+Version: 1.3.8
 
 Requires at least: 6.4
 Tested up to: 7.1
@@ -84,6 +84,9 @@ to shapely-bootstrap, shapely-flexslider, shapely-owl-carousel and
 shapely-owl-carousel-theme.
 
 == Changelog ==
+
+= 1.3.8 =
+* Add Appearance → Share your site. Administrators can use a private code on the Colorlib form to submit, check or withdraw their site. WordPress sends nothing automatically.
 
 = 1.3.7 =
 * Pages using the Full Width, No Sidebar, Sidebar Left or Sidebar Right template now use the page layout. They were rendered as blog posts, with a date, category, author box and a grey placeholder image when there was no featured image.
@@ -297,4 +300,4 @@ shapely-owl-carousel-theme.
 = 1.0.0 - March 26 2016 =
 * Initial release
 
-Stable tag: 1.3.7
+Stable tag: 1.3.8
