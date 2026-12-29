@@ -1,6 +1,6 @@
-= 1.3.8 =
-
-- Add Appearance → Share your site. Administrators can use a private code on the Colorlib form to submit, check or withdraw their site. WordPress sends nothing automatically.
+= 1.3.9 =
+* Skip unused related post carousel assets while preserving script handles, previews and child theme behavior.
+* Reduce database work for related posts and restore the current post after the query.
 
 = 1.3.7 =
 * Pages using the Full Width, No Sidebar, Sidebar Left or Sidebar Right template now use the page layout. They were rendered as blog posts, with a date, category, author box and a grey placeholder image when there was no featured image.

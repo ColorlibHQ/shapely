@@ -2,10 +2,10 @@
 
 Theme Name: Shapely
 Theme URI: https://colorlib.com/wp/themes/shapely/
-Version: 1.3.8
+Version: 1.3.9
 
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 
 Author: Colorlib
@@ -67,6 +67,9 @@ This page template is used to create the Parallax homepage from our demo : https
 
 == Upgrade Notice ==
 
+= 1.3.9 =
+Skip unused related post carousel assets while preserving script handles, previews and child theme behavior.
+
 = 1.3.7 =
 Fixes page templates, block layouts beside a sidebar, "#" menu items, threaded comments and the portfolio archive, restores the Font Awesome subset, and stops a database write on every page view. Pages using the Full Width, No Sidebar or Sidebar templates now look like pages rather than blog posts. Body text is a little darker, to meet accessibility contrast guidelines, and there are new block patterns for building the home page.
 
@@ -85,8 +88,9 @@ shapely-owl-carousel-theme.
 
 == Changelog ==
 
-= 1.3.8 =
-* Add Appearance → Share your site. Administrators can use a private code on the Colorlib form to submit, check or withdraw their site. WordPress sends nothing automatically.
+= 1.3.9 =
+* Skip unused related post carousel assets while preserving script handles, previews and child theme behavior.
+* Reduce database work for related posts and restore the current post after the query.
 
 = 1.3.7 =
 * Pages using the Full Width, No Sidebar, Sidebar Left or Sidebar Right template now use the page layout. They were rendered as blog posts, with a date, category, author box and a grey placeholder image when there was no featured image.
@@ -300,4 +304,4 @@ shapely-owl-carousel-theme.
 = 1.0.0 - March 26 2016 =
 * Initial release
 
-Stable tag: 1.3.8
+Stable tag: 1.3.9

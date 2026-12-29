@@ -82,7 +82,8 @@ if ( ! class_exists( 'Shapely_Related_Posts' ) ) {
 				return $related_postquery;
 			}
 
-			$categories = wp_get_post_categories( $post_id );
+			$is_project = is_singular( 'jetpack-portfolio' );
+			$categories = $is_project ? array() : wp_get_post_categories( $post_id );
 
 			$args = wp_parse_args(
 				$args,
@@ -102,19 +103,19 @@ if ( ! class_exists( 'Shapely_Related_Posts' ) ) {
 			 * An empty category__in is dropped by WP_Query, which would turn "related
 			 * posts" into "every post". Bail instead for uncategorised posts.
 			 */
-			if ( empty( $categories ) && ! is_singular( 'jetpack-portfolio' ) ) {
-				return new WP_Query( array( 'post__in' => array( 0 ) ) );
+			if ( ! $is_project && ( empty( $categories ) || is_wp_error( $categories ) ) ) {
+				return $related_postquery;
 			}
 
-			if ( is_singular( 'jetpack-portfolio' ) ) {
+			if ( $is_project ) {
 				unset( $args['category__in'] );
 				$args['post_type'] = 'jetpack-portfolio';
 
 				$terms_args = array(
 					'fields' => 'ids',
 				);
-				$types      = wp_get_object_terms( get_the_ID(), 'jetpack-portfolio-type', $terms_args );
-				$tags       = wp_get_object_terms( get_the_ID(), 'jetpack-portfolio-tag', $terms_args );
+				$types      = wp_get_object_terms( $post_id, 'jetpack-portfolio-type', $terms_args );
+				$tags       = wp_get_object_terms( $post_id, 'jetpack-portfolio-tag', $terms_args );
 
 				/*
 				 * These return WP_Error when the taxonomy is not registered, which
@@ -159,12 +160,7 @@ if ( ! class_exists( 'Shapely_Related_Posts' ) ) {
 				}
 			}
 
-			$related_postquery = new WP_Query( $args );
-
-			// reset post query
-			wp_reset_postdata();
-
-			return $related_postquery;
+			return new WP_Query( $args );
 		}
 
 		/**

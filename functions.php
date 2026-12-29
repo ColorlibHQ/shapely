@@ -359,10 +359,20 @@ function shapely_scripts() {
 	 * OwlCarousel drives only the related posts carousel, which is printed on
 	 * single posts and projects. It was loaded on every page.
 	 */
-	if ( apply_filters( 'shapely_load_owl_carousel', is_single() ) ) {
-		wp_enqueue_script( 'shapely-owl-carousel', $uri . '/assets/js/owl-carousel/owl.carousel.min.js', array( 'jquery', 'shapely-jquery-compat' ), '2.3.4', true );
-		wp_enqueue_style( 'shapely-owl-carousel', $uri . '/assets/js/owl-carousel/owl.carousel.min.css', array(), '2.3.4' );
-		wp_enqueue_style( 'shapely-owl-carousel-theme', $uri . '/assets/js/owl-carousel/owl.theme.default.css', array(), '2.3.4' );
+	$related_posts = get_theme_mod( 'related_posts_area', true )
+		&& ( ! is_singular( 'jetpack-portfolio' ) || get_theme_mod( 'related_projects_area', true ) );
+	$load_carousel = is_single() && ( $related_posts || is_child_theme() || is_customize_preview() );
+	$load_carousel = apply_filters( 'shapely_load_owl_carousel', $load_carousel );
+	if ( $load_carousel || is_single() ) {
+		// Plugins may still depend on these handles when the carousel is disabled.
+		wp_register_script( 'shapely-owl-carousel', $uri . '/assets/js/owl-carousel/owl.carousel.min.js', array( 'jquery', 'shapely-jquery-compat' ), '2.3.4', true );
+		wp_register_style( 'shapely-owl-carousel', $uri . '/assets/js/owl-carousel/owl.carousel.min.css', array(), '2.3.4' );
+		wp_register_style( 'shapely-owl-carousel-theme', $uri . '/assets/js/owl-carousel/owl.theme.default.css', array(), '2.3.4' );
+	}
+	if ( $load_carousel ) {
+		wp_enqueue_script( 'shapely-owl-carousel' );
+		wp_enqueue_style( 'shapely-owl-carousel' );
+		wp_enqueue_style( 'shapely-owl-carousel-theme' );
 	}
 
 	wp_enqueue_script(
@@ -425,5 +435,3 @@ if ( class_exists( 'Shapely' ) ) {
 		0
 	);
 }
-
-require get_parent_theme_file_path( 'inc/showcase.php' );
