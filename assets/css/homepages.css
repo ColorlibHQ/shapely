@@ -1,0 +1,837 @@
+/* Shared between the editor and the front end for full-page patterns. */
+.shapely-page {
+	--shapely-ink: #15243b;
+	--shapely-accent: #233fb1;
+	--shapely-paper: #f9f5eb;
+
+	box-sizing: border-box;
+	color: var(--shapely-ink);
+	background-color: white;
+	padding: clamp(48px, 6vw, 88px) clamp(22px, 6vw, 96px);
+	margin-block: 0;
+	overflow-wrap: anywhere;
+	scroll-margin-top: calc(var(--shapely-header-height, 0px) + 16px);
+}
+
+.shapely-page.shapely-business {
+	--shapely-ink: #163c32;
+	--shapely-accent: #265642;
+	--shapely-paper: #f6f5eb;
+}
+
+.shapely-page.shapely-intro,
+.shapely-page.shapely-closing {
+	background-color: var(--shapely-paper);
+}
+
+.shapely-page.shapely-about {
+	color: white;
+	background-color: var(--shapely-accent);
+}
+
+.shapely-page :where(.wp-block-heading, .wp-block-post-title, p, summary) {
+	color: inherit;
+}
+
+.shapely-page .wp-block-heading:not(.has-text-color),
+.shapely-page p:not(.has-text-color) {
+	color: inherit;
+}
+
+.shapely-page .wp-block-heading {
+	font-family: Georgia, "Times New Roman", serif;
+	font-weight: 400;
+	line-height: 1.08;
+	letter-spacing: -0.035em;
+	margin-block: 0 20px;
+	text-wrap: balance;
+}
+
+.shapely-page.shapely-portfolio .wp-block-heading {
+	font-family: var(--wp--preset--font-family--raleway, sans-serif);
+	font-weight: 700;
+}
+
+.shapely-page h1.wp-block-heading {
+	font-size: clamp(42px, 5.3vw, 80px);
+}
+
+.shapely-page h2.wp-block-heading {
+	font-size: clamp(34px, 3.6vw, 50px);
+}
+
+.shapely-page h3.wp-block-heading,
+.shapely-page .wp-block-post-title {
+	font-size: clamp(24px, 2.2vw, 30px);
+	line-height: 1.2;
+	margin-bottom: 10px;
+}
+
+.shapely-page p {
+	font-family: var(--wp--preset--font-family--raleway, sans-serif);
+	font-size: clamp(16px, 1.3vw, 18px);
+	font-weight: 400;
+	line-height: 1.65;
+	margin-block: 0 20px;
+}
+
+.shapely-page p.shapely-kicker {
+	font-size: 13px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.13em;
+	margin-bottom: 18px;
+}
+
+.shapely-page .wp-block-columns {
+	gap: clamp(28px, 4vw, 64px);
+	margin-bottom: 0;
+}
+
+.shapely-page .wp-block-column {
+	min-width: 0;
+}
+
+.shapely-page .are-vertically-aligned-center > .wp-block-column {
+	align-self: center;
+}
+
+.shapely-page.shapely-collection .wp-block-columns {
+	margin-top: 36px;
+}
+
+.shapely-page .wp-block-image {
+	margin: 0 0 22px;
+	padding: 0;
+}
+
+.shapely-page .wp-block-image img[src*="/assets/images/patterns/"] {
+	display: block;
+	aspect-ratio: 5 / 4;
+	width: 100%;
+	height: auto;
+}
+
+.shapely-page .wp-block-column > :last-child {
+	margin-bottom: 0;
+}
+
+.shapely-page .wp-block-buttons {
+	gap: 12px;
+	margin-top: 30px;
+	flex-wrap: wrap;
+}
+
+.shapely-page .wp-block-button {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.shapely-page .wp-block-button .wp-block-button__link,
+.shapely-page .wp-block-search__button {
+	display: inline-block;
+	border: 2px solid var(--shapely-accent);
+	border-radius: 0;
+	padding: 13px 20px;
+	background-color: var(--shapely-accent);
+	color: white;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	line-height: 1.35;
+	text-decoration: none;
+	text-transform: none;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.shapely-page .wp-block-button.is-style-outline .wp-block-button__link {
+	background-color: transparent;
+	color: var(--shapely-accent);
+}
+
+.shapely-page .wp-block-button .wp-block-button__link:hover,
+.shapely-page .wp-block-search__button:hover {
+	color: white;
+	background-color: var(--shapely-ink);
+	border-color: var(--shapely-ink);
+}
+
+.shapely-page .wp-block-post-title a {
+	color: var(--shapely-accent);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+.shapely-page .wp-block-post-date {
+	font-size: 15px;
+	margin-bottom: 8px;
+}
+
+.shapely-page .wp-block-post-template {
+	padding: 0;
+	margin: 30px 0 0;
+}
+
+.shapely-page .wp-block-details {
+	border-top: 1px solid currentcolor;
+	padding-block: 18px;
+	margin-block: 0;
+}
+
+.shapely-page .wp-block-details summary {
+	display: list-item;
+	list-style: disclosure-closed inside;
+	font-size: 19px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.shapely-page .wp-block-details[open] summary {
+	list-style-type: disclosure-open;
+}
+
+.shapely-page .wp-block-details p {
+	margin: 14px 0 0;
+	max-width: 68ch;
+}
+
+.shapely-page .wp-block-search__inside-wrapper {
+	max-width: 640px;
+}
+
+.shapely-page .wp-block-search__button {
+	flex: 0 0 auto;
+	max-width: 100%;
+	width: auto;
+	height: auto;
+	min-height: 50px;
+}
+
+.shapely-page .wp-block-search__input {
+	flex: 1 1 10em;
+	width: auto;
+	min-width: 0;
+	height: auto;
+	min-height: 50px;
+	line-height: 1.4;
+	border: 1px solid var(--shapely-ink);
+	background-color: white;
+	color: var(--shapely-ink);
+	margin: 0;
+	padding: 12px;
+}
+
+.shapely-page :is(a, summary, button, input):focus-visible {
+	outline: 3px solid var(--shapely-ink);
+	outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+	.shapely-page .wp-block-search__inside-wrapper {
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	.shapely-page .wp-block-search__button {
+		margin-inline: 0;
+	}
+}
+/* Photographic homepage sections. Leave previously saved sections alone. */
+@font-face {
+	font-family: Fraunces;
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("../fonts/fraunces/fraunces-normal-latin-ext.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: Fraunces;
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("../fonts/fraunces/fraunces-normal-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.shapely-page.shapely-photo {
+	--shapely-ink: #1b282b;
+	--shapely-accent: #1b282b;
+	--shapely-paper: #faf9f5;
+	--sp-gutter: max(clamp(22px, 5.4vw, 100px), (100vw - 1440px) / 2);
+	--sp-y: clamp(54px, 6.35vw, 116px);
+	--sp-gap: clamp(22px, 2.4vw, 44px);
+	--sp-display: Fraunces, Georgia, serif;
+
+	color: var(--shapely-ink);
+	background: var(--shapely-paper);
+	padding: var(--sp-y) var(--sp-gutter);
+}
+
+.shapely-page.shapely-photo .wp-block-heading:not(.has-text-color),
+.shapely-photo .wp-block-post-title {
+	font-family: var(--sp-display);
+	font-weight: 400;
+	line-height: 1.03;
+	letter-spacing: -0.045em;
+	text-transform: none;
+	color: inherit;
+	margin: 0 0 20px;
+	text-wrap: balance;
+}
+
+.shapely-photo h2.wp-block-heading {
+	font-size: clamp(37px, 4.1vw, 70px);
+}
+
+.shapely-photo h3.wp-block-heading,
+.shapely-photo .wp-block-post-title {
+	font-size: clamp(24px, 2.15vw, 38px);
+}
+
+.shapely-photo p {
+	font-family: var(--wp--preset--font-family--raleway, sans-serif);
+	font-weight: 500;
+	font-size: clamp(16px, 1.18vw, 19px);
+	line-height: 1.65;
+	max-width: 52ch;
+}
+
+.shapely-photo p.shapely-kicker {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.18em;
+	margin-bottom: 22px;
+}
+
+.shapely-photo p.shapely-caption,
+.shapely-photo .wp-block-post-date {
+	font-size: 14px;
+	letter-spacing: 0.015em;
+	font-variant-numeric: lining-nums;
+	line-height: 1.45;
+	margin-block: 0;
+}
+
+.shapely-photo .wp-block-columns {
+	gap: var(--sp-gap);
+	margin-block: 0;
+}
+
+.shapely-photo .wp-block-column,
+.shapely-photo .wp-block-group {
+	box-sizing: border-box;
+	margin-block: 0;
+}
+
+.shapely-photo .wp-block-image {
+	margin: 0;
+	line-height: 0;
+}
+
+.shapely-photo .wp-block-image img,
+.shapely-photo .wp-block-image img[src*="/assets/images/patterns/"] {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	object-fit: cover;
+	aspect-ratio: var(--sp-ratio, 1.5);
+	border-radius: 0;
+}
+
+.shapely-photo .wp-block-button .wp-block-button__link,
+.shapely-photo .wp-block-search__button {
+	padding: 15px 24px;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.015em;
+	border-width: 1px;
+	line-height: 1.35;
+	text-align: center;
+}
+
+.shapely-photo .wp-block-buttons {
+	column-gap: 22px;
+	row-gap: 10px;
+	margin-top: 32px;
+}
+
+.shapely-photo .wp-block-button.is-style-outline .wp-block-button__link {
+	color: inherit;
+	background: transparent;
+	border: none;
+	padding-inline: 0;
+	text-decoration: underline;
+	text-underline-offset: 6px;
+	text-decoration-thickness: 1px;
+}
+
+.shapely-photo .wp-block-button.is-style-outline .wp-block-button__link:hover {
+	text-decoration-thickness: 2px;
+}
+
+.shapely-photo .shapely-section-head,
+.shapely-photo .shapely-plate {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px 18px;
+}
+
+.shapely-photo .shapely-section-head {
+	margin-bottom: clamp(26px, 3.2vw, 54px);
+}
+
+.shapely-photo .shapely-plate {
+	margin-top: 16px;
+}
+
+.shapely-page.shapely-photo :is(.shapely-section-head, .shapely-plate) .wp-block-heading {
+	margin: 0;
+}
+
+.shapely-photo .shapely-story {
+	align-items: center;
+	gap: clamp(32px, 8vw, 150px);
+}
+
+.shapely-photo .shapely-story .wp-block-column {
+	align-self: center;
+}
+
+.shapely-photo.shapely-journal .wp-block-post-template {
+	gap: var(--sp-gap);
+	margin-top: 32px;
+}
+
+.shapely-journal.shapely-photo .wp-block-post {
+	border-top: 1px solid currentcolor;
+	padding-top: 20px;
+	list-style: none;
+}
+
+.shapely-journal .wp-block-post-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.shapely-journal .wp-block-post-title a:hover {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.shapely-photo.shapely-lookup {
+	padding-block: 36px;
+	border-top: 1px solid #c1c5be;
+}
+
+.shapely-lookup .wp-block-columns {
+	align-items: center;
+}
+
+.shapely-lookup .wp-block-search {
+	margin: 0;
+}
+
+.shapely-lookup .wp-block-search__inside-wrapper {
+	max-width: 100%;
+}
+
+/* Portfolio */
+.shapely-photo.shapely-exposure {
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	align-items: end;
+	color: #fffdf6;
+	background: #102129;
+	padding: 0;
+	min-height: clamp(590px, 51vw, 860px);
+}
+
+.shapely-exposure > .wp-block-image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+}
+
+.shapely-photo.shapely-exposure .wp-block-image img {
+	width: 100%;
+	height: 100%;
+	object-position: 55% 65%;
+}
+
+.shapely-photo .shapely-overlay {
+	position: relative;
+	z-index: 1;
+	padding: clamp(108px, 14vw, 240px) var(--sp-gutter) clamp(50px, 5.2vw, 88px);
+	background:
+		radial-gradient(ellipse 82% 57% at 0% 57%, rgb(5 12 15 / 56%), rgb(5 12 15 / 46%) 58%, transparent),
+		linear-gradient(0deg, rgb(5 12 15 / 84%), rgb(5 12 15 / 38%) 45%, transparent 82%);
+}
+
+.shapely-photo.shapely-exposure h1.wp-block-heading {
+	font-size: clamp(68px, 9.3vw, 165px);
+	letter-spacing: -0.046em;
+	line-height: 0.98;
+	margin-inline-start: -0.04em;
+}
+
+.shapely-overlay p {
+	max-width: 40ch;
+	font-size: clamp(17px, 1.35vw, 21px);
+	text-shadow: 0 1px 5px #0008;
+}
+
+.shapely-photo .shapely-overlay .wp-block-button:not(.is-style-outline) .wp-block-button__link {
+	background: #fffdf6;
+	color: var(--shapely-ink);
+	border-color: #fffdf6;
+}
+
+.shapely-photo .shapely-overlay .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
+	background: #ded8c4;
+	border-color: #ded8c4;
+}
+
+.shapely-photo .shapely-overlay a:focus-visible,
+.shapely-photo.shapely-gate a:focus-visible {
+	outline: 3px solid white;
+	outline-offset: 4px;
+}
+
+.shapely-photo .shapely-pair {
+	--sp-ratio: 1.55;
+}
+
+.shapely-photo .shapely-trio {
+	--sp-ratio: 1.02;
+
+	margin-top: clamp(30px, 3vw, 60px);
+}
+
+.shapely-photo.shapely-panorama {
+	--sp-ratio: 2.2;
+
+	padding: 0;
+	background: var(--shapely-ink);
+	color: white;
+}
+
+.shapely-panorama .shapely-plate {
+	padding: 18px var(--sp-gutter);
+	margin-top: 0;
+}
+
+.shapely-photo.shapely-portrait {
+	--sp-ratio: 1.25;
+
+	background: #e7e9e2;
+}
+
+.shapely-photo.shapely-editions {
+	padding-bottom: 0;
+}
+
+.shapely-editions .wp-block-columns {
+	border-bottom: 1px solid #b1b8b2;
+	padding-bottom: var(--sp-y);
+}
+
+/* Garden design */
+.shapely-photo.shapely-business {
+	--shapely-ink: #1b3628;
+	--shapely-paper: #fcfaf2;
+	--shapely-accent: #35593a;
+	--sp-y: clamp(54px, 6.5vw, 120px);
+}
+
+.shapely-photo.shapely-gate,
+.shapely-photo.shapely-visits {
+	color: #faf8ea;
+	background: #1c392b;
+}
+
+.shapely-photo.shapely-gate {
+	padding: 0;
+}
+
+.shapely-gate .wp-block-columns {
+	gap: 0;
+}
+
+.shapely-gate .wp-block-column:first-child {
+	align-self: center;
+	padding: var(--sp-y) clamp(24px, 4.7vw, 98px) var(--sp-y) var(--sp-gutter);
+}
+
+.shapely-photo.shapely-gate h1.wp-block-heading {
+	font-size: clamp(56px, 6.6vw, 120px);
+	line-height: 0.98;
+	letter-spacing: -0.05em;
+	max-width: 9ch;
+	margin-bottom: 28px;
+}
+
+.shapely-gate .wp-block-column:last-child {
+	position: relative;
+}
+
+.shapely-gate .wp-block-image {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	width: 100%;
+}
+
+.shapely-photo.shapely-gate .wp-block-image img {
+	height: 100%;
+	object-position: 56% 48%;
+}
+
+.shapely-gate .wp-block-button:not(.is-style-outline) .wp-block-button__link {
+	color: #172f21;
+	background: #e5ebb9;
+	border-color: #e5ebb9;
+	border-radius: 40px;
+}
+
+.shapely-gate .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
+	color: #172f21;
+	background: white;
+	border-color: white;
+}
+
+.shapely-gate p.shapely-kicker,
+.shapely-visits p.shapely-kicker {
+	color: #e5ebb9;
+}
+
+.shapely-garden-work .wp-block-image,
+.shapely-commission .wp-block-image {
+	margin-bottom: 23px;
+}
+
+.shapely-photo.shapely-garden-work {
+	--sp-ratio: 1.04;
+}
+
+.shapely-photo.shapely-project {
+	--sp-ratio: 1.2;
+
+	background: #e7ebd8;
+}
+
+.shapely-photo.shapely-workshop {
+	--sp-ratio: 1.45;
+
+	background: #f3e7d9;
+}
+
+.shapely-photo.shapely-answers .wp-block-details {
+	border-color: #8d9787;
+}
+
+.shapely-photo.shapely-answers summary {
+	letter-spacing: -0.02em;
+	font-size: clamp(17px, 1.45vw, 23px);
+	padding-block: 4px;
+}
+
+.shapely-photo.shapely-visits {
+	--sp-ratio: 1.25;
+}
+
+.shapely-photo .shapely-lead {
+	font-size: clamp(20px, 2vw, 30px);
+	line-height: 1.4;
+}
+
+.shapely-story p.shapely-caption {
+	border-top: 1px solid;
+	padding-top: 18px;
+	margin-top: 32px;
+}
+
+/* Interior architecture */
+.shapely-photo.shapely-studio {
+	--shapely-ink: #282520;
+	--shapely-paper: #f8f6f1;
+	--shapely-accent: #29261e;
+	--sp-display: var(--wp--preset--font-family--raleway, sans-serif);
+	--sp-gutter: max(clamp(22px, 4vw, 88px), (100vw - 1560px) / 2);
+}
+
+.shapely-page.shapely-photo.shapely-studio .wp-block-heading {
+	font-weight: 600;
+	letter-spacing: -0.055em;
+}
+
+.shapely-photo.shapely-mast {
+	padding-block: clamp(42px, 4.3vw, 90px);
+}
+
+.shapely-photo.shapely-mast h1.wp-block-heading {
+	font-size: clamp(52px, 9vw, 162px);
+	line-height: 1;
+	font-weight: 500;
+	letter-spacing: -0.063em;
+	margin: 0;
+	margin-inline-start: -0.035em;
+}
+
+.shapely-mast .wp-block-columns {
+	align-items: center;
+}
+
+.shapely-mast .wp-block-buttons {
+	margin-top: 16px;
+}
+
+.shapely-mast .wp-block-button:not(.is-style-outline) .wp-block-button__link {
+	background-color: var(--wp--preset--color--primary-hover, #5234f9);
+	border-color: transparent;
+	padding: 12px 17px;
+}
+
+.shapely-mast .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
+	background-color: var(--shapely-ink);
+}
+
+.shapely-photo.shapely-lead-image {
+	--sp-ratio: 2.45;
+
+	padding-block: 0;
+}
+
+.shapely-lead-image .shapely-plate {
+	border-bottom: 1px solid #99978d;
+	padding-bottom: 20px;
+}
+
+.shapely-photo.shapely-commission .wp-block-heading {
+	margin-bottom: 12px;
+}
+
+.shapely-commission .shapely-reverse {
+	margin-top: clamp(32px, 4.8vw, 96px);
+}
+
+.shapely-photo.shapely-practice {
+	background: #393832;
+	color: #fff;
+}
+
+.shapely-practice .shapely-line {
+	border-top: 1px solid #9c9b94;
+	padding: 24px 0;
+}
+
+.shapely-photo.shapely-material {
+	--sp-ratio: 1.4;
+
+	background: #e8dfd1;
+}
+
+.shapely-photo.shapely-process {
+	--sp-ratio: 1.12;
+
+	padding-bottom: 0;
+}
+
+.shapely-process .wp-block-columns {
+	padding-bottom: var(--sp-y);
+	border-bottom: 1px solid #99978d;
+}
+
+@media (min-width: 782px) {
+	.shapely-photo .shapely-pair .wp-block-column:first-child,
+	.shapely-photo .shapely-reverse .wp-block-column:last-child,
+	.shapely-mast .wp-block-column:first-child {
+		flex-grow: 1.62;
+	}
+
+	.shapely-photo .shapely-pair .wp-block-column:last-child,
+	.shapely-photo .shapely-reverse .wp-block-column:first-child {
+		--sp-ratio: 0.957;
+	}
+
+	.shapely-photo .shapely-reverse .wp-block-column:last-child {
+		--sp-ratio: 1.55;
+	}
+
+	.shapely-gate .wp-block-column:first-child {
+		box-sizing: border-box;
+		max-width: 44%;
+		flex-basis: 44%;
+		flex-grow: 0;
+		min-height: min(47vw, 850px);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+
+	.shapely-gate .wp-block-column:last-child {
+		flex-grow: 1;
+		align-self: stretch;
+	}
+}
+
+@media (max-width: 781px) {
+	.shapely-photo .wp-block-columns {
+		row-gap: 36px;
+	}
+
+	.shapely-photo .wp-block-column {
+		flex-basis: 100%;
+	}
+
+	.shapely-gate .wp-block-columns {
+		row-gap: 0;
+	}
+
+	.shapely-gate .wp-block-column:last-child {
+		aspect-ratio: 1.28;
+	}
+
+	.shapely-photo.shapely-exposure {
+		min-height: clamp(540px, 72svh, 680px);
+	}
+
+	.shapely-photo.shapely-exposure .wp-block-image img {
+		object-position: 51% 50%;
+	}
+
+	.shapely-photo .shapely-overlay {
+		background: linear-gradient(0deg, #04131a 0%, rgb(5 12 15 / 61%) calc(100% - 108px), transparent);
+	}
+
+	.shapely-photo.shapely-lead-image {
+		--sp-ratio: 1.12;
+	}
+
+	.shapely-photo.shapely-panorama {
+		--sp-ratio: 1.65;
+	}
+
+	.shapely-photo .shapely-pair,
+	.shapely-photo .shapely-reverse,
+	.shapely-photo .shapely-trio {
+		--sp-ratio: 1.27;
+	}
+
+	.shapely-photo .shapely-section-head {
+		align-items: start;
+		flex-direction: column;
+	}
+
+	.shapely-mast .wp-block-buttons {
+		column-gap: 14px;
+	}
+}

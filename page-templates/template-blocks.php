@@ -17,11 +17,20 @@ while ( have_posts() ) :
 	the_post();
 	?>
 	<article id="post-<?php the_ID(); ?>" <?php post_class( 'shapely-blocks' ); ?>>
-		<?php // The page's own title is not shown here, so give it to screen readers. ?>
-		<h1 class="screen-reader-text"><?php the_title(); ?></h1>
+		<?php
+		// Check the final markup once so dynamic blocks and password forms work too.
+		ob_start();
+		the_content();
+		$shapely_content = ob_get_clean();
+		$shapely_tags    = new WP_HTML_Tag_Processor( $shapely_content );
+		if ( ! $shapely_tags->next_tag( 'H1' ) ) :
+			?>
+			<h1 class="screen-reader-text"><?php the_title(); ?></h1>
+		<?php endif; ?>
 		<div class="entry-content">
 			<?php
-			the_content();
+			echo $shapely_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Already processed by the_content().
+			unset( $shapely_content, $shapely_tags );
 			wp_link_pages(
 				array(
 					'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'shapely' ),

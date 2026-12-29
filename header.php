@@ -78,17 +78,19 @@ if ( $shapely_transparent_header && $shapely_transparent_header_opacity ) {
 								<?php shapely_header_menu(); ?>
 							</div>
 							<!--end of menu module-->
-							<div class="module widget-handle search-widget-handle hidden-xs hidden-sm">
-								<button class="search" type="button" aria-label="<?php esc_attr_e( 'Site Search', 'shapely' ); ?>" aria-expanded="false" aria-controls="shapely-header-search">
-									<i class="fa-solid fa-search" aria-hidden="true"></i>
-									<span class="title"><?php esc_html_e( 'Site Search', 'shapely' ); ?></span>
-								</button>
-								<div class="function" id="shapely-header-search">
-									<?php
-									get_search_form();
-									?>
+							<?php if ( ! get_theme_mod( 'shapely_hide_header_search', false ) ) : ?>
+								<div class="module widget-handle search-widget-handle hidden-xs hidden-sm">
+									<button class="search" type="button" aria-label="<?php esc_attr_e( 'Site Search', 'shapely' ); ?>" aria-expanded="false" aria-controls="shapely-header-search">
+										<i class="fa-solid fa-search" aria-hidden="true"></i>
+										<span class="title"><?php esc_html_e( 'Site Search', 'shapely' ); ?></span>
+									</button>
+									<div class="function" id="shapely-header-search">
+										<?php
+										get_search_form( array( 'aria_label' => __( 'Site Search', 'shapely' ) ) );
+										?>
+									</div>
 								</div>
-							</div>
+							<?php endif; ?>
 						</div>
 						<!--end of module group-->
 					</div>

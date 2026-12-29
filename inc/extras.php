@@ -434,46 +434,37 @@ if ( ! function_exists( 'shapely_pagination' ) ) {
 
 if ( ! function_exists( 'shapely_search_form' ) ) :
 	/**
-	 * Search form
+	 * Keep direct calls from older integrations working. The native template
+	 * supplies the default markup before plugins filter it at any priority.
 	 *
-	 * @param string $form
-	 *
+	 * @param string|null $form Existing form when used as a filter.
 	 * @return string
 	 */
-	function shapely_search_form() {
-		/*
-		 * The form is rebuilt from scratch rather than rewritten with a regex: the old
-		 * approach spliced the incoming <form> attributes back in verbatim, which both
-		 * emitted duplicate method/class/action attributes and reflected whatever any
-		 * other plugin had put there straight into the markup.
-		 *
-		 * A unique id per instance keeps the label association valid when more than one
-		 * search form is rendered on a page (header widget + sidebar widget).
-		 */
-		$field_id = wp_unique_id( 'shapely-search-field-' );
+	function shapely_search_form( $form = null ) {
+		if ( null !== $form && doing_filter( 'get_search_form' ) ) {
+			return (string) $form;
+		}
 
-		return sprintf(
-			'<form role="search" method="get" class="search-form" action="%1$s">
-		<div class="search-form-wrapper">
-			<label class="screen-reader-text" for="%2$s">%3$s</label>
-			<input type="search" id="%2$s" class="search-field" placeholder="%4$s" value="%5$s" name="s" />
-			<button type="submit" class="search-submit">
-				<span class="screen-reader-text">%6$s</span>
-				<i class="fa-solid fa-search" aria-hidden="true"></i>
-			</button>
-		</div>
-	</form>',
-			esc_url( home_url( '/' ) ),
-			esc_attr( $field_id ),
-			esc_html_x( 'Search for:', 'label', 'shapely' ),
-			esc_attr_x( 'Search &hellip;', 'placeholder', 'shapely' ),
-			esc_attr( get_search_query() ),
-			esc_html_x( 'Search', 'submit button', 'shapely' )
-		);
+		if ( ! doing_filter( 'get_search_form' ) && ! is_child_theme() ) {
+			return get_search_form( array( 'echo' => false ) );
+		}
+
+		// A child template or plugin filter can call this helper to build its
+		// form. Render the fields once without recursively loading the caller.
+		ob_start();
+		?>
+		<search>
+			<form method="get" class="search-form" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<?php get_template_part( 'template-parts/searchform' ); ?>
+			</form>
+		</search>
+		<?php
+		return ob_get_clean();
 	}
+else :
+	// A child theme supplied the original pluggable callback.
+	add_filter( 'get_search_form', 'shapely_search_form' );
 endif;
-
-add_filter( 'get_search_form', 'shapely_search_form' );
 
 /*
  * Author bio on single page

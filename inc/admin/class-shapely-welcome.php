@@ -374,6 +374,15 @@ if ( ! class_exists( 'Shapely_Welcome' ) ) :
 			$outstanding = count( $this->outstanding_actions() );
 			?>
 			<div class="shapely-cards">
+				<?php if ( current_user_can( 'edit_pages' ) && use_block_editor_for_post_type( 'page' ) ) : ?>
+					<div class="shapely-card">
+						<h3><?php esc_html_e( 'Try a block homepage', 'shapely' ); ?></h3>
+						<p><?php esc_html_e( 'Add a page, choose the Studio homepage, Portfolio homepage or Business homepage pattern under Shapely and select the Blocks (full width, no title) template.', 'shapely' ); ?></p>
+						<p><?php esc_html_e( 'Edit the sample text and preview your draft. Your current homepage stays in place until you change Settings → Reading.', 'shapely' ); ?></p>
+						<p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'post-new.php?post_type=page' ) ); ?>"><?php esc_html_e( 'Add a new page', 'shapely' ); ?></a></p>
+					</div>
+				<?php endif; ?>
+
 				<div class="shapely-card">
 					<h3><?php esc_html_e( 'Recommended actions', 'shapely' ); ?></h3>
 					<?php if ( 0 === $outstanding ) : ?>

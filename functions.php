@@ -52,6 +52,7 @@ require_once get_template_directory() . '/inc/class-shapely-related-posts.php';
 require_once get_template_directory() . '/inc/class-shapely.php';
 require_once get_template_directory() . '/inc/class-shapely-builder.php';
 require_once get_template_directory() . '/inc/block-editor.php';
+require_once get_template_directory() . '/inc/pattern-images.php';
 require_once get_template_directory() . '/inc/class-shapely-migrations.php';
 
 if ( ! defined( 'SHAPELY_SETUP_LOADED' ) ) {
@@ -166,7 +167,7 @@ if ( ! function_exists( 'shapely_setup' ) ) :
 		 */
 		// Without editor-styles support the block editor ignores add_editor_style().
 		add_theme_support( 'editor-styles' );
-		add_editor_style( 'assets/css/editor-style.css' );
+		add_editor_style( array( 'assets/css/google-fonts.css', 'assets/css/editor-style.css', 'assets/css/homepages.css' ) );
 
 		// Set up the WordPress core custom background feature.
 		add_theme_support(
@@ -285,6 +286,32 @@ if ( ! function_exists( 'shapely_needs_full_fontawesome' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'shapely_needs_flexslider' ) ) :
+	/**
+	 * Keep legacy sliders unless this is a block starter without slider content.
+	 * Code adding a slider dynamically can use the shapely_load_flexslider filter.
+	 *
+	 * @return bool
+	 */
+	function shapely_needs_flexslider() {
+		if ( ! is_page_template( 'page-templates/template-blocks.php' ) || is_child_theme() || is_customize_preview() ) {
+			return true;
+		}
+
+		$content = get_post_field( 'post_content', get_queried_object_id(), 'raw' );
+		if ( ! str_contains( $content, 'shapely-page ' ) && ! str_contains( $content, 'id="shapely-services"' ) ) {
+			return true;
+		}
+
+		// Preserve custom HTML, shortcodes, synced patterns and slider widgets.
+		if ( preg_match( '/flexslider|slider-(all|paging|arrow|thumb)-controls|logo-carousel|\[[a-z_]|<!-- wp:(?:block|pattern|html|shortcode)\b/i', $content ) ) {
+			return true;
+		}
+
+		return is_active_widget( false, false, 'shapely_home_clients' ) || is_active_widget( false, false, 'shapely_home_testimonial' );
+	}
+endif;
+
 /**
  * Enqueue scripts and styles.
  */
@@ -323,14 +350,26 @@ function shapely_scripts() {
 	// Add Google Fonts
 	wp_enqueue_style( 'shapely-fonts', $uri . '/assets/css/google-fonts.css', array(), SHAPELY_VERSION );
 
-	// Add slider CSS
-	wp_enqueue_style( 'shapely-flexslider', $uri . '/assets/css/flexslider.css', array(), SHAPELY_VERSION );
+	// Keep handles available to plugins even when the starter has no slider.
+	$load_slider = apply_filters( 'shapely_load_flexslider', shapely_needs_flexslider() );
+	wp_register_style( 'shapely-flexslider', $uri . '/assets/css/flexslider.css', array(), SHAPELY_VERSION );
+	if ( $load_slider ) {
+		wp_enqueue_style( 'shapely-flexslider' );
+	}
 
 	//Add custom theme css
 	wp_enqueue_style( 'shapely-style', get_stylesheet_uri(), array(), SHAPELY_VERSION );
 
 	//Add custom placeholder image css
 	wp_enqueue_style( 'shapely-custom', $uri . '/assets/css/custom.css', array(), SHAPELY_VERSION );
+
+	// Load the shared pattern styles only on pages that can use them.
+	if ( is_singular() ) {
+		$content = get_post_field( 'post_content', get_queried_object_id(), 'raw' );
+		if ( str_contains( $content, 'shapely-page ' ) || str_contains( $content, 'shapely/page-' ) || str_contains( $content, '<!-- wp:block ' ) ) {
+			wp_enqueue_style( 'shapely-homepages', get_theme_file_uri( 'assets/css/homepages.css' ), array( 'shapely-style' ), SHAPELY_VERSION );
+		}
+	}
 
 	// rtl.css is emitted automatically by core's locale_stylesheet() on wp_head.
 
@@ -347,10 +386,13 @@ function shapely_scripts() {
 	 * FlexSlider and OwlCarousel still call ($.camelCase, $.type, ...), plus
 	 * the deprecated event aliases. No-op on jQuery 3.x.
 	 */
-	wp_enqueue_script( 'shapely-jquery-compat', $uri . '/assets/js/jquery-compat.js', array( 'jquery' ), SHAPELY_VERSION, true );
+	wp_register_script( 'shapely-jquery-compat', $uri . '/assets/js/jquery-compat.js', array( 'jquery' ), SHAPELY_VERSION, true );
 
-	// Add slider JS
-	wp_enqueue_script( 'shapely-flexslider', $uri . '/assets/js/flexslider.min.js', array( 'jquery', 'shapely-jquery-compat' ), '2.7.2', true );
+	wp_register_script( 'shapely-flexslider', $uri . '/assets/js/flexslider.min.js', array( 'jquery', 'shapely-jquery-compat' ), '2.7.2', true );
+	if ( $load_slider ) {
+		wp_enqueue_script( 'shapely-jquery-compat' );
+		wp_enqueue_script( 'shapely-flexslider' );
+	}
 
 	if ( is_page_template( 'page-templates/template-home.php' ) || is_page_template( 'page-templates/template-widget.php' ) ) {
 		wp_enqueue_script( 'shapely-parallax', $uri . '/assets/js/parallax.min.js', array( 'jquery' ), '1.5.0-shapely.1', true );
@@ -375,13 +417,16 @@ function shapely_scripts() {
 		wp_enqueue_style( 'shapely-owl-carousel-theme' );
 	}
 
+	// Core reserves space for the photographic starters. Other templates keep imagesLoaded.
+	$dependencies = array( 'jquery', 'imagesloaded' );
+	if ( ! $load_slider && is_page_template( 'page-templates/template-blocks.php' ) && isset( $content ) && str_contains( $content, 'shapely-photo ' ) ) {
+		$dependencies = array( 'jquery' );
+	}
+
 	wp_enqueue_script(
 		'shapely-scripts',
 		$uri . '/assets/js/shapely-scripts.js',
-		array(
-			'jquery',
-			'imagesloaded',
-		),
+		$dependencies,
 		SHAPELY_VERSION,
 		true
 	);

@@ -2,7 +2,7 @@
 
 Theme Name: Shapely
 Theme URI: https://colorlib.com/wp/themes/shapely/
-Version: 1.3.9
+Version: 1.4.0
 
 Requires at least: 6.4
 Tested up to: 7.2
@@ -20,11 +20,7 @@ Shapely is based on Underscores http://underscores.me/, (C) 2012-2025 Automattic
 
 == Description ==
 
-Shapely is a powerful and versatile one page WordPress theme with pixel perfect design and outstanding functionality. It is by far the most advanced free WordPress theme available today with loads of unmatched customization options. This theme comes with several homepage widgets that can be used to add portfolio, testimonials, parallax sections, your product or service information, call for action and much more.
-
-Shapely supports most free and premium WordPress plugins such as WooCommerce, Jetpack, Kali Forms, Gravity Forms, Contact Form 7, Yoast SEO, Google Analytics by Yoast and much more.
-
-This theme is the best suited for business, landing page, portfolio, ecommerce, store, local business,  personal websites but can be tweaked to be used as blog, magazine or any other awesome website while highlighting its unique one page setup. This is going to be the last WordPress theme you will ever want to use because it is so much better than anything you have seen. We promise.
+Shapely is a one-page WordPress theme for portfolios, businesses, blogs and small shops. Start with a Portfolio, Business or Studio homepage in the block editor, or build a page with Shapely Companion widgets. The block layouts include a photography gallery, project showcases, service descriptions and frequently asked questions. Customize colors, choose a sidebar layout and add a social menu or footer widgets. Shapely supports WooCommerce and Jetpack and is ready for translation.
 
 == Installation ==
 
@@ -33,6 +29,16 @@ This theme is the best suited for business, landing page, portfolio, ecommerce, 
 3. Click Activate to use your new theme right away.
 
 For more detailed Shapely theme setup please read documentation: https://colorlib.com/wp/support/shapely/
+
+== Block homepages ==
+
+Add a blank page. In the pattern chooser, open Shapely and select Studio homepage, Portfolio homepage or Business homepage. Insert one complete pattern per page so its internal links have unique destinations. Choose the Blocks (full width, no title) template. Replace sample text, photographs, project details and hours, then preview and save a draft. You can move or replace any block. If you rename an HTML anchor, update the matching button link.
+
+The portfolio uses editable Image blocks with WordPress’s built-in expand-on-click option. Field notes and the studio journal list recent blog posts and include an empty state. Business includes expandable questions, a workshop and visiting hours. Sample businesses, opening times and projects are fictional. Photo credits appear below. Shapely Companion and Jetpack are optional. To keep imagery when switching themes, replace the sample images with files from your own Media Library.
+
+Your current homepage, menus and widgets stay in place. When you are ready, publish your new page and choose it in Settings > Reading. Keep your existing posts page. To switch back, select your original homepage again.
+
+To hide the search icon, open Customize > Theme Options > Main Options > Hide header search. Search blocks stay available. Custom code adding FlexSlider to a block starter can opt in with add_filter( 'shapely_load_flexslider', '__return_true' ).
 
 == Translation ==
 Theme can be translated directly on https://translate.wordpress.org/projects/wp-themes/shapely without relying on the .po file. All the translatable strings are pulled automatically. For more info please check this link https://make.wordpress.org/polyglots/handbook/tools/glotpress-translate-wordpress-org/
@@ -60,12 +66,40 @@ This page template is used to create the Parallax homepage from our demo : https
 	License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
 * Raleway font, Copyright 2010 The Raleway Project Authors (https://github.com/impallari/Raleway), [SIL Open Font License 1.1](https://openfontlicense.org)
 * WP-Bootstrap-NavWalker licensed under the GPLv2 license (https://www.gnu.org/licenses/gpl-2.0.html)
+* Original illustrations in assets/images/patterns (arch, crossing, garden, grove and ridge), Colorlib, 2026. Distributed with Shapely under GPLv3.
+* Fraunces font, Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces), SIL Open Font License 1.1. See assets/fonts/fraunces/OFL.txt.
+* Homepage photographs from the WordPress Photo Directory, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Credits include the smaller WebP variants of each photograph.
+  * alpenglow.webp, Uttkrista Chhetri, https://wordpress.org/photos/photo/2636a4a877/
+  * black-sand.webp, Juan Vargas, https://wordpress.org/photos/photo/93169e510c/
+  * ice.webp, Jeffrey Paul, https://wordpress.org/photos/photo/227666516c/
+  * hikers.webp, Roberto Vázquez, https://wordpress.org/photos/photo/65067aa421/
+  * turf-house.webp, Jeffrey Paul, https://wordpress.org/photos/photo/37865c14cd/
+  * lagoon.webp, Juan Vargas, https://wordpress.org/photos/photo/60469e5120/
+  * annapurna.webp, shirishpoudel07, https://wordpress.org/photos/photo/3446a25857/
+  * photographer.webp, Sadie-Michaela Harris, https://wordpress.org/photos/photo/50965ef428/
+  * moon-gate.webp, mdburnette, https://wordpress.org/photos/photo/476230b0bd/
+  * stone-path.webp, Bigul Malayi, https://wordpress.org/photos/photo/75568c702d/
+  * lavender.webp, Dr Maureen Wright, https://wordpress.org/photos/photo/24966d9c87/
+  * roses.webp, Bigul Malayi, https://wordpress.org/photos/photo/77868d5fc3/
+  * courtyard.webp, chethan25, https://wordpress.org/photos/photo/5606b04482/
+  * garden-room.webp, Sam Alderson, https://wordpress.org/photos/photo/7356710de6/
+  * terracotta.webp, Bigul Malayi, https://wordpress.org/photos/photo/8926919930/
+  * lounge.webp, Bappy, https://wordpress.org/photos/photo/1306a0c428/
+  * villa.webp, Nilo Velez, https://wordpress.org/photos/photo/1967a9df80/
+  * courtyard-house.webp, Nazmul Hassan, https://wordpress.org/photos/photo/1386654233/
+  * dining-room.webp, Nilo Velez, https://wordpress.org/photos/photo/95867dd383/
+  * spiral.webp, Rashed Hossain, https://wordpress.org/photos/photo/48669a12c2/
+  * stools.webp, Nilo Velez, https://wordpress.org/photos/photo/3266858527/
+  * sketchbook.webp, soycelycruz, https://wordpress.org/photos/photo/4756694517/
 * FlexSlider by WooThemes licensed under the GPLv2 license (https://www.gnu.org/licenses/gpl-2.0.html)
 * Owl Carousel 2.3.4, Copyright 2013-2018 David Deutsch, [MIT](https://github.com/OwlCarousel2/OwlCarousel2/blob/master/LICENSE)
 * parallax.js 1.5.0, Copyright 2016 PixelCog Inc., [MIT](https://github.com/pixelcog/parallax.js/blob/master/LICENSE)
 
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Three new homepage patterns are available in the block editor. Existing homepages need no changes. Clear page and asset caches after updating.
 
 = 1.3.9 =
 Skip unused related post carousel assets while preserving script handles, previews and child theme behavior.
@@ -87,6 +121,13 @@ to shapely-bootstrap, shapely-flexslider, shapely-owl-carousel and
 shapely-owl-carousel-theme.
 
 == Changelog ==
+
+= 1.4.0 =
+* Add optional Portfolio, Business and Studio homepages built with WordPress blocks. Existing pages, widgets and Reading settings stay in place.
+* Match starter page typography and spacing in the editor and on the site. Supply a screen-reader heading when a Blocks page has no main heading.
+* Serve local responsive WebP photos, support the WordPress image lightbox and skip duplicate image downloads on the new homepages.
+* Load FlexSlider only where needed on starter pages and retain support for child themes, custom content and plugin dependencies.
+* Improve keyboard and touch navigation in header search, including Safari. Respect custom search forms and keep the original theme helper available.
 
 = 1.3.9 =
 * Skip unused related post carousel assets while preserving script handles, previews and child theme behavior.
@@ -304,4 +345,4 @@ shapely-owl-carousel-theme.
 = 1.0.0 - March 26 2016 =
 * Initial release
 
-Stable tag: 1.3.9
+Stable tag: 1.4.0

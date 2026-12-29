@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Shapely 1.3.9\n"
+"Project-Id-Version: Shapely 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/shapely\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T13:56:09+00:00\n"
+"POT-Creation-Date: 2026-12-29T21:20:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: shapely\n"
@@ -28,7 +28,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css
-msgid "Shapely is a one-page WordPress theme for business, portfolio and small e-commerce sites. The front page is assembled from widgets, so you can stack parallax sections, a portfolio grid, testimonials, a client logo carousel, a call to action and a contact block in whatever order you need. It also ships conventional blog templates with a choice of left, right, full-width or no sidebar, four footer widget areas, and a social icon menu. WooCommerce and Jetpack are supported, and the theme is translation ready."
+msgid "Shapely is a one-page WordPress theme for portfolios, businesses, blogs and small shops. Start with a Portfolio, Business or Studio homepage in the block editor, or build a page with Shapely Companion widgets. The block layouts include a photography gallery, project showcases, service descriptions and frequently asked questions. Customize colors, choose a sidebar layout and add a social menu or footer widgets. Shapely supports WooCommerce and Jetpack and is ready for translation."
 msgstr ""
 
 #. Author of the theme
@@ -50,7 +50,7 @@ msgid "It looks like nothing was found at this location. Maybe try one of the li
 msgstr ""
 
 #: archive-jetpack-portfolio.php:21
-#: inc/extras.php:930
+#: inc/extras.php:921
 msgid "Portfolio"
 msgstr ""
 
@@ -92,36 +92,36 @@ msgstr ""
 msgid "Back to top"
 msgstr ""
 
-#: functions.php:125
+#: functions.php:126
 #: header.php:63
 msgid "Primary"
 msgstr ""
 
-#: functions.php:126
+#: functions.php:127
 msgid "Social Menu"
 msgstr ""
 
-#: functions.php:222
+#: functions.php:223
 #: sidebar.php:16
 #: woocommerce.php:8
 msgid "Sidebar"
 msgstr ""
 
-#: functions.php:233
+#: functions.php:234
 msgid "Homepage"
 msgstr ""
 
 #. translators: %s: footer column number
-#: functions.php:246
+#: functions.php:247
 #, php-format
 msgid "Footer Widget %s"
 msgstr ""
 
-#: functions.php:247
+#: functions.php:248
 msgid "Used for footer widget area"
 msgstr ""
 
-#: functions.php:260
+#: functions.php:261
 msgid "Shop Sidebar"
 msgstr ""
 
@@ -133,8 +133,9 @@ msgstr ""
 msgid "Toggle navigation menu"
 msgstr ""
 
-#: header.php:82
-#: header.php:84
+#: header.php:83
+#: header.php:85
+#: header.php:89
 msgid "Site Search"
 msgstr ""
 
@@ -205,87 +206,103 @@ msgstr ""
 msgid "A one-page WordPress theme by Colorlib. Everything below is optional — the theme works without any of it."
 msgstr ""
 
-#: inc/admin/class-shapely-welcome.php:378
-msgid "Recommended actions"
+#: inc/admin/class-shapely-welcome.php:379
+msgid "Try a block homepage"
 msgstr ""
 
 #: inc/admin/class-shapely-welcome.php:380
+msgid "Add a page, choose the Studio homepage, Portfolio homepage or Business homepage pattern under Shapely and select the Blocks (full width, no title) template."
+msgstr ""
+
+#: inc/admin/class-shapely-welcome.php:381
+msgid "Edit the sample text and preview your draft. Your current homepage stays in place until you change Settings → Reading."
+msgstr ""
+
+#: inc/admin/class-shapely-welcome.php:382
+msgid "Add a new page"
+msgstr ""
+
+#: inc/admin/class-shapely-welcome.php:387
+msgid "Recommended actions"
+msgstr ""
+
+#: inc/admin/class-shapely-welcome.php:389
 msgid "Nothing left to do here."
 msgstr ""
 
 #. translators: %d: number of outstanding actions.
-#: inc/admin/class-shapely-welcome.php:388
+#: inc/admin/class-shapely-welcome.php:397
 #, php-format
 msgid "%d action left"
 msgid_plural "%d actions left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/admin/class-shapely-welcome.php:398
-#: inc/admin/class-shapely-welcome.php:657
+#: inc/admin/class-shapely-welcome.php:407
+#: inc/admin/class-shapely-welcome.php:666
 msgid "Documentation"
 msgstr ""
 
-#: inc/admin/class-shapely-welcome.php:399
+#: inc/admin/class-shapely-welcome.php:408
 msgid "How the homepage sections, layouts and customizer options fit together."
 msgstr ""
 
-#: inc/admin/class-shapely-welcome.php:400
+#: inc/admin/class-shapely-welcome.php:409
 msgid "Read the documentation"
 msgstr ""
 
-#: inc/admin/class-shapely-welcome.php:404
+#: inc/admin/class-shapely-welcome.php:413
 msgid "Customize"
 msgstr ""
 
-#: inc/admin/class-shapely-welcome.php:405
+#: inc/admin/class-shapely-welcome.php:414
 msgid "Colours, layout, header and footer all live in the customizer."
 msgstr ""
 
-#: inc/admin/class-shapely-welcome.php:406
+#: inc/admin/class-shapely-welcome.php:415
 msgid "Open the customizer"
 msgstr ""
 
-#: inc/admin/class-shapely-welcome.php:419
+#: inc/admin/class-shapely-welcome.php:428
 msgid "No recommended actions left to perform."
 msgstr ""
 
-#: inc/admin/class-shapely-welcome.php:430
+#: inc/admin/class-shapely-welcome.php:439
 msgid "Dismiss this action"
 msgstr ""
 
-#: inc/admin/class-shapely-welcome.php:499
+#: inc/admin/class-shapely-welcome.php:508
 msgid "No recommended plugins."
 msgstr ""
 
 #. translators: %s: plugin slug.
-#: inc/admin/class-shapely-welcome.php:629
+#: inc/admin/class-shapely-welcome.php:638
 #, php-format
 msgid "Install %s now"
 msgstr ""
 
 #. translators: %s: plugin slug.
-#: inc/admin/class-shapely-welcome.php:630
+#: inc/admin/class-shapely-welcome.php:639
 msgid "Install"
 msgstr ""
 
-#: inc/admin/class-shapely-welcome.php:637
+#: inc/admin/class-shapely-welcome.php:646
 msgid "Active"
 msgstr ""
 
-#: inc/admin/class-shapely-welcome.php:646
+#: inc/admin/class-shapely-welcome.php:655
 msgid "Activate"
 msgstr ""
 
-#: inc/admin/class-shapely-welcome.php:661
+#: inc/admin/class-shapely-welcome.php:670
 msgid "Support forum"
 msgstr ""
 
-#: inc/admin/class-shapely-welcome.php:662
+#: inc/admin/class-shapely-welcome.php:671
 msgid "Ask a question on WordPress.org"
 msgstr ""
 
-#: inc/admin/class-shapely-welcome.php:665
+#: inc/admin/class-shapely-welcome.php:674
 msgid "Report a bug"
 msgstr ""
 
@@ -324,6 +341,8 @@ msgstr ""
 
 #: inc/block-editor.php:162
 #: patterns/features.php:16
+#: patterns/page-business.php:53
+#: patterns/page-studio.php:139
 msgid "What we do"
 msgstr ""
 
@@ -579,380 +598,388 @@ msgstr ""
 msgid "Use the collapsed mobile menu on every screen size"
 msgstr ""
 
-#: inc/customizer.php:449
-msgid "Text for Footer Callout"
-msgstr ""
-
 #: inc/customizer.php:450
-msgid "The title of the call to action section from footer"
+msgid "Hide header search"
 msgstr ""
 
-#: inc/customizer.php:466
-msgid "Text for Footer Callout Button"
+#: inc/customizer.php:451
+msgid "Search blocks and sidebar widgets remain available."
 msgstr ""
 
 #: inc/customizer.php:467
-msgid "The label of the call to action section's button from the footer"
+msgid "Text for Footer Callout"
 msgstr ""
 
-#: inc/customizer.php:482
-msgid "Footer Callout Button Link"
+#: inc/customizer.php:468
+msgid "The title of the call to action section from footer"
 msgstr ""
 
 #: inc/customizer.php:484
+msgid "Text for Footer Callout Button"
+msgstr ""
+
+#: inc/customizer.php:485
+msgid "The label of the call to action section's button from the footer"
+msgstr ""
+
+#: inc/customizer.php:500
+msgid "Footer Callout Button Link"
+msgstr ""
+
+#: inc/customizer.php:502
 msgid "The URL of the call to action section's button from footer"
 msgstr ""
 
-#: inc/customizer.php:508
+#: inc/customizer.php:526
 msgid "Transparent header"
 msgstr ""
 
-#: inc/customizer.php:509
+#: inc/customizer.php:527
 msgid "Make the header background see-through. Set how much with the opacity slider below."
 msgstr ""
 
-#: inc/customizer.php:528
+#: inc/customizer.php:546
 msgid "Header background opacity"
 msgstr ""
 
-#: inc/customizer.php:529
+#: inc/customizer.php:547
 msgid "At 100 the header is fully opaque, so lower it to see the transparent header."
 msgstr ""
 
-#: inc/customizer.php:554
+#: inc/customizer.php:572
 msgid "Sticky header"
 msgstr ""
 
-#: inc/customizer.php:555
+#: inc/customizer.php:573
 msgid "Keep the header fixed to the top of the window while scrolling"
 msgstr ""
 
-#: inc/customizer.php:572
+#: inc/customizer.php:590
 msgid "Footer"
 msgstr ""
 
-#: inc/customizer.php:590
+#: inc/customizer.php:608
 msgid "Copyright Text"
 msgstr ""
 
-#: inc/customizer.php:679
-#: inc/customizer.php:1099
+#: inc/customizer.php:697
+#: inc/customizer.php:1117
 msgid "Show title in header"
 msgstr ""
 
-#: inc/customizer.php:680
+#: inc/customizer.php:698
 msgid "This will show/hide the post title from callout"
 msgstr ""
 
-#: inc/customizer.php:689
+#: inc/customizer.php:707
 msgid "Show title above post"
 msgstr ""
 
-#: inc/customizer.php:690
+#: inc/customizer.php:708
 msgid "This will show/hide the post title above post content"
 msgstr ""
 
-#: inc/customizer.php:699
-#: inc/customizer.php:1119
+#: inc/customizer.php:717
+#: inc/customizer.php:1137
 msgid "Show the date"
 msgstr ""
 
-#: inc/customizer.php:700
+#: inc/customizer.php:718
 msgid "This will show/hide the date when post was published"
 msgstr ""
 
-#: inc/customizer.php:709
-#: inc/customizer.php:1129
+#: inc/customizer.php:727
+#: inc/customizer.php:1147
 msgid "Show the author"
 msgstr ""
 
-#: inc/customizer.php:710
+#: inc/customizer.php:728
 msgid "This will show/hide the author who wrote the post under the post title"
 msgstr ""
 
-#: inc/customizer.php:719
+#: inc/customizer.php:737
 msgid "Show the category"
 msgstr ""
 
-#: inc/customizer.php:720
+#: inc/customizer.php:738
 msgid "This will show/hide the categories of post"
 msgstr ""
 
-#: inc/customizer.php:729
-#: inc/customizer.php:1149
+#: inc/customizer.php:747
+#: inc/customizer.php:1167
 msgid "First Letter Caps"
 msgstr ""
 
-#: inc/customizer.php:730
+#: inc/customizer.php:748
 msgid "This will transform your first letter from a post into uppercase"
 msgstr ""
 
-#: inc/customizer.php:738
+#: inc/customizer.php:756
 msgid "Tags Post Meta"
 msgstr ""
 
-#: inc/customizer.php:739
+#: inc/customizer.php:757
 msgid "This will show/hide tags from the end of post"
 msgstr ""
 
-#: inc/customizer.php:747
+#: inc/customizer.php:765
 msgid "Related Posts Area"
 msgstr ""
 
-#: inc/customizer.php:748
+#: inc/customizer.php:766
 msgid "This will enable/disable the related posts"
 msgstr ""
 
-#: inc/customizer.php:756
-msgid "Post Author Area"
-msgstr ""
-
-#: inc/customizer.php:757
-#: inc/customizer.php:1177
-msgid "This will show/hide the author box"
-msgstr ""
-
-#: inc/customizer.php:765
-msgid "Post Author Left Side"
-msgstr ""
-
-#: inc/customizer.php:766
-msgid "This will move the author box from the bottom of the post on top on the left side"
-msgstr ""
-
 #: inc/customizer.php:774
-#: inc/customizer.php:1194
-msgid "Show Author Email"
+msgid "Post Author Area"
 msgstr ""
 
 #: inc/customizer.php:775
 #: inc/customizer.php:1195
+msgid "This will show/hide the author box"
+msgstr ""
+
+#: inc/customizer.php:783
+msgid "Post Author Left Side"
+msgstr ""
+
+#: inc/customizer.php:784
+msgid "This will move the author box from the bottom of the post on top on the left side"
+msgstr ""
+
+#: inc/customizer.php:792
+#: inc/customizer.php:1212
+msgid "Show Author Email"
+msgstr ""
+
+#: inc/customizer.php:793
+#: inc/customizer.php:1213
 msgid "This will show/hide the author's email from the author box"
 msgstr ""
 
-#: inc/customizer.php:790
+#: inc/customizer.php:808
 msgid "Single Post Template"
 msgstr ""
 
-#: inc/customizer.php:791
+#: inc/customizer.php:809
 msgid "Set the default template for single posts"
 msgstr ""
 
 #. Template Name of the theme
-#: inc/customizer.php:795
-#: inc/customizer.php:842
-#: inc/customizer.php:1005
-#: inc/customizer.php:1215
-#: inc/customizer.php:1327
+#: inc/customizer.php:813
+#: inc/customizer.php:860
+#: inc/customizer.php:1023
+#: inc/customizer.php:1233
+#: inc/customizer.php:1345
 msgid "Full Width"
 msgstr ""
 
 #. Template Name of the theme
-#: inc/customizer.php:796
-#: inc/customizer.php:843
-#: inc/customizer.php:1006
-#: inc/customizer.php:1216
-#: inc/customizer.php:1326
+#: inc/customizer.php:814
+#: inc/customizer.php:861
+#: inc/customizer.php:1024
+#: inc/customizer.php:1234
+#: inc/customizer.php:1344
 msgid "No Sidebar"
 msgstr ""
 
 #. Template Name of the theme
-#: inc/customizer.php:797
-#: inc/customizer.php:844
-#: inc/customizer.php:1007
-#: inc/customizer.php:1217
+#: inc/customizer.php:815
+#: inc/customizer.php:862
+#: inc/customizer.php:1025
+#: inc/customizer.php:1235
 msgid "Sidebar Left"
 msgstr ""
 
 #. Template Name of the theme
-#: inc/customizer.php:798
-#: inc/customizer.php:845
-#: inc/customizer.php:1008
-#: inc/customizer.php:1218
+#: inc/customizer.php:816
+#: inc/customizer.php:863
+#: inc/customizer.php:1026
+#: inc/customizer.php:1236
 msgid "Sidebar Right"
 msgstr ""
 
-#: inc/customizer.php:814
+#: inc/customizer.php:832
 msgid "Blog Layout"
 msgstr ""
 
-#: inc/customizer.php:815
+#: inc/customizer.php:833
 msgid "Choose how you want to display posts in grid"
 msgstr ""
 
-#: inc/customizer.php:819
+#: inc/customizer.php:837
 msgid "Grid only"
 msgstr ""
 
-#: inc/customizer.php:820
+#: inc/customizer.php:838
 msgid "Large Image and Grid"
 msgstr ""
 
-#: inc/customizer.php:821
+#: inc/customizer.php:839
 msgid "Large Images"
 msgstr ""
 
-#: inc/customizer.php:837
+#: inc/customizer.php:855
 msgid "Blog Template"
 msgstr ""
 
-#: inc/customizer.php:838
+#: inc/customizer.php:856
 msgid "Choose the template for your posts page"
 msgstr ""
 
-#: inc/customizer.php:862
+#: inc/customizer.php:880
 msgid "Show Category on Posts"
 msgstr ""
 
-#: inc/customizer.php:863
+#: inc/customizer.php:881
 msgid "Show/hide posts' categories from the Category Page"
 msgstr ""
 
-#: inc/customizer.php:880
+#: inc/customizer.php:898
 msgid "Show Categories Globally"
 msgstr ""
 
-#: inc/customizer.php:881
+#: inc/customizer.php:899
 msgid "Show/hide categories on all blog pages and single posts"
 msgstr ""
 
-#: inc/customizer.php:894
+#: inc/customizer.php:912
 msgid "Projects Settings"
 msgstr ""
 
-#: inc/customizer.php:895
+#: inc/customizer.php:913
 msgid "Panel to update projects related options"
 msgstr ""
 
-#: inc/customizer.php:902
+#: inc/customizer.php:920
 msgid "Projects Page Settings"
 msgstr ""
 
-#: inc/customizer.php:911
+#: inc/customizer.php:929
 msgid "Project Single Settings"
 msgstr ""
 
-#: inc/customizer.php:929
+#: inc/customizer.php:947
 msgid "Show Portfolio Archive Title"
 msgstr ""
 
-#: inc/customizer.php:930
+#: inc/customizer.php:948
 msgid "Show/hide the title from the Portfolio Archive Page"
 msgstr ""
 
-#: inc/customizer.php:944
+#: inc/customizer.php:962
 msgid "Portfolio Archive Title"
 msgstr ""
 
-#: inc/customizer.php:945
+#: inc/customizer.php:963
 msgid "Add a title on the Portfolio Archive Page."
 msgstr ""
 
-#: inc/customizer.php:961
+#: inc/customizer.php:979
 msgid "Portfolio Archive Description"
 msgstr ""
 
-#: inc/customizer.php:962
+#: inc/customizer.php:980
 msgid "Add a description on the Portfolio Archive Page."
 msgstr ""
 
-#: inc/customizer.php:978
+#: inc/customizer.php:996
 msgid "Projects Layout"
 msgstr ""
 
-#: inc/customizer.php:979
+#: inc/customizer.php:997
 msgid "Choose how you want to display projects"
 msgstr ""
 
-#: inc/customizer.php:983
+#: inc/customizer.php:1001
 msgid "Masonry"
 msgstr ""
 
-#: inc/customizer.php:984
+#: inc/customizer.php:1002
 msgid "Grid"
 msgstr ""
 
-#: inc/customizer.php:1000
+#: inc/customizer.php:1018
 msgid "Projects Template"
 msgstr ""
 
-#: inc/customizer.php:1001
+#: inc/customizer.php:1019
 msgid "Choose the template for your projects archive page"
 msgstr ""
 
-#: inc/customizer.php:1100
+#: inc/customizer.php:1118
 msgid "This will show/hide the project title from callout"
 msgstr ""
 
-#: inc/customizer.php:1109
+#: inc/customizer.php:1127
 msgid "Show title above project"
 msgstr ""
 
-#: inc/customizer.php:1110
+#: inc/customizer.php:1128
 msgid "This will show/hide the project title above project content"
 msgstr ""
 
-#: inc/customizer.php:1120
+#: inc/customizer.php:1138
 msgid "This will show/hide the date when project was published"
 msgstr ""
 
-#: inc/customizer.php:1130
+#: inc/customizer.php:1148
 msgid "This will show/hide the author who written the project under the project title"
 msgstr ""
 
-#: inc/customizer.php:1139
+#: inc/customizer.php:1157
 msgid "Show the project type"
 msgstr ""
 
-#: inc/customizer.php:1140
+#: inc/customizer.php:1158
 msgid "This will show/hide the type of project"
 msgstr ""
 
-#: inc/customizer.php:1150
+#: inc/customizer.php:1168
 msgid "This will transform your first letter from a project into uppercase"
 msgstr ""
 
-#: inc/customizer.php:1158
+#: inc/customizer.php:1176
 msgid "Tags Project Meta"
 msgstr ""
 
-#: inc/customizer.php:1159
+#: inc/customizer.php:1177
 msgid "This will show/hide tags from the end of project"
 msgstr ""
 
-#: inc/customizer.php:1167
+#: inc/customizer.php:1185
 msgid "Related Projects Area"
 msgstr ""
 
-#: inc/customizer.php:1168
+#: inc/customizer.php:1186
 msgid "This will enable/disable the related projects"
 msgstr ""
 
-#: inc/customizer.php:1176
+#: inc/customizer.php:1194
 msgid "Project Author Area"
 msgstr ""
 
-#: inc/customizer.php:1185
+#: inc/customizer.php:1203
 msgid "Project Author Left Side"
 msgstr ""
 
-#: inc/customizer.php:1186
+#: inc/customizer.php:1204
 msgid "This will move the author box from the bottom of the project on top on the left side"
 msgstr ""
 
-#: inc/customizer.php:1210
+#: inc/customizer.php:1228
 msgid "Single Project Template"
 msgstr ""
 
-#: inc/customizer.php:1211
+#: inc/customizer.php:1229
 msgid "Set the default template for single project"
 msgstr ""
 
-#: inc/customizer.php:1324
+#: inc/customizer.php:1342
 msgid "Left Sidebar"
 msgstr ""
 
-#: inc/customizer.php:1325
+#: inc/customizer.php:1343
 msgid "Right Sidebar"
 msgstr ""
 
@@ -992,61 +1019,48 @@ msgstr ""
 msgid "Next page"
 msgstr ""
 
-#: inc/extras.php:468
-msgctxt "label"
-msgid "Search for:"
-msgstr ""
-
-#: inc/extras.php:469
-msgctxt "placeholder"
-msgid "Search &hellip;"
-msgstr ""
-
-#: inc/extras.php:471
-msgctxt "submit button"
-msgid "Search"
-msgstr ""
-
 #. translators: 1: date, 2: time
-#: inc/extras.php:610
+#: inc/extras.php:601
 #, php-format
 msgid "%1$s at %2$s"
 msgstr ""
 
-#: inc/extras.php:614
+#: inc/extras.php:605
 msgid "Edit"
 msgstr ""
 
-#: inc/extras.php:629
+#: inc/extras.php:620
 msgid "Your comment is awaiting moderation."
 msgstr ""
 
-#: inc/extras.php:674
+#: inc/extras.php:665
 msgid "Your Name"
 msgstr ""
 
-#: inc/extras.php:675
+#: inc/extras.php:666
 msgid "Email Address"
 msgstr ""
 
-#: inc/extras.php:676
+#: inc/extras.php:667
 msgid "Your Website (optional)"
 msgstr ""
 
-#: inc/extras.php:680
+#: inc/extras.php:671
 msgid "Leave Comment"
 msgstr ""
 
-#: inc/extras.php:681
+#: inc/extras.php:672
 msgctxt "noun"
 msgid "Comment"
 msgstr ""
 
-#: inc/extras.php:924
+#: inc/extras.php:915
 msgid "Blog"
 msgstr ""
 
-#: inc/extras.php:926
+#: inc/extras.php:917
+#: patterns/page-portfolio.php:18
+#: patterns/page-studio.php:18
 msgid "Search"
 msgstr ""
 
@@ -1105,7 +1119,7 @@ msgstr ""
 msgid "Blocks (full width, no title)"
 msgstr ""
 
-#: page-templates/template-blocks.php:27
+#: page-templates/template-blocks.php:36
 #: template-parts/content-attachment.php:41
 #: template-parts/content-grid-small.php:76
 #: template-parts/content-grid-wide.php:87
@@ -1266,6 +1280,180 @@ msgstr ""
 msgid "From the blog"
 msgstr ""
 
+#: patterns/page-business.php
+msgctxt "Pattern title"
+msgid "Business homepage"
+msgstr ""
+
+#: patterns/page-business.php
+msgctxt "Pattern description"
+msgid "A garden design practice with services, a garden tour, seasonal advice, questions and visiting hours. Use once with the Blocks template."
+msgstr ""
+
+#: patterns/page-business.php:20
+msgid "Hawthorn Garden Co."
+msgstr ""
+
+#: patterns/page-business.php:24
+msgid "Gardens to live in"
+msgstr ""
+
+#: patterns/page-business.php:28
+msgid "We design, plant and look after gardens in Bristol and the surrounding villages."
+msgstr ""
+
+#: patterns/page-business.php:33
+msgid "Our services"
+msgstr ""
+
+#: patterns/page-business.php:37
+msgid "Plan a visit"
+msgstr ""
+
+#: patterns/page-business.php:44
+msgid "A path through grasses and Japanese maples leads to a circular wooden gate."
+msgstr ""
+
+#: patterns/page-business.php:57
+msgid "From a single border to a whole garden"
+msgstr ""
+
+#: patterns/page-business.php:64
+msgid "Stone steps lead uphill through a moss garden."
+msgstr ""
+
+#: patterns/page-business.php:68
+msgid "Garden design"
+msgstr ""
+
+#: patterns/page-business.php:72
+msgid "Make room for a table, a washing line and a path to the shed. We draw a plan around the way you use the space."
+msgstr ""
+
+#: patterns/page-business.php:78
+msgid "A low lavender border follows the curve of a path."
+msgstr ""
+
+#: patterns/page-business.php:82
+msgid "Planting plans"
+msgstr ""
+
+#: patterns/page-business.php:86
+msgid "We choose plants for your soil and light, then lay them out in the garden so you can see the spacing before we dig."
+msgstr ""
+
+#: patterns/page-business.php:92
+msgid "Coral garden roses catch the afternoon sun."
+msgstr ""
+
+#: patterns/page-business.php:96
+msgid "Seasonal care"
+msgstr ""
+
+#: patterns/page-business.php:100
+msgid "We return to prune roses, divide perennials and show you what to cut back and what to leave for winter."
+msgstr ""
+
+#: patterns/page-business.php:110
+msgid "Yellow chairs and round tables in a leafy courtyard."
+msgstr ""
+
+#: patterns/page-business.php:116
+msgid "A garden in detail"
+msgstr ""
+
+#: patterns/page-business.php:120
+msgid "Lunch under the trees"
+msgstr ""
+
+#: patterns/page-business.php:124
+msgid "The brief was simple. A sheltered spot for coffee in the morning and enough shade for lunch in July."
+msgstr ""
+
+#: patterns/page-business.php:128
+msgid "Moving the tables away from the wall made space for a deep border. Ferns now fill the gaps beneath the canopy."
+msgstr ""
+
+#: patterns/page-business.php:132
+msgid "Courtyard garden · Dappled shade"
+msgstr ""
+
+#: patterns/page-business.php:142
+msgid "At the potting bench"
+msgstr ""
+
+#: patterns/page-business.php:146
+msgid "A morning with terracotta"
+msgstr ""
+
+#: patterns/page-business.php:150
+msgid "Bring a pot with a drainage hole. We’ll show you how to mix compost and plant a small herb garden to take home."
+msgstr ""
+
+#: patterns/page-business.php:154
+msgid "First Saturday of the month · 10 am to noon"
+msgstr ""
+
+#: patterns/page-business.php:160
+msgid "Terracotta flowerpots, saucers and jugs stacked on a bench."
+msgstr ""
+
+#: patterns/page-business.php:170
+msgid "Before we meet"
+msgstr ""
+
+#: patterns/page-business.php:174
+msgid "A photo of the garden in the morning and another late in the day help us understand the light."
+msgstr ""
+
+#: patterns/page-business.php:180
+msgid "Can we keep the trees we have?"
+msgstr ""
+
+#: patterns/page-business.php:181
+msgid "Yes. We mark the trees, shrubs and favourite plants on the survey before drawing a new layout."
+msgstr ""
+
+#: patterns/page-business.php:186
+msgid "Do you work on small gardens?"
+msgstr ""
+
+#: patterns/page-business.php:187
+msgid "We take on courtyards, balconies and single borders. Bring rough measurements so we can suggest a starting point."
+msgstr ""
+
+#: patterns/page-business.php:192
+msgid "When should I get in touch?"
+msgstr ""
+
+#: patterns/page-business.php:193
+msgid "Come by in any season. Autumn is a good time to plan spring planting and reserve bare-root trees."
+msgstr ""
+
+#: patterns/page-business.php:204
+msgid "Visit Hawthorn"
+msgstr ""
+
+#: patterns/page-business.php:208
+msgid "The garden room"
+msgstr ""
+
+#: patterns/page-business.php:212
+msgid "Friday and Saturday, 10 am to 4 pm"
+msgstr ""
+
+#: patterns/page-business.php:216
+msgid "Come through the timber gate behind the nursery. We keep planting plans on the long table and the kettle is usually on."
+msgstr ""
+
+#: patterns/page-business.php:220
+msgid "Clifton, Bristol · Drop in during opening hours"
+msgstr ""
+
+#: patterns/page-business.php:226
+msgid "An open-sided garden room with chairs and small tables under a timber roof."
+msgstr ""
+
 #: patterns/page-home.php
 msgctxt "Pattern title"
 msgid "Home page"
@@ -1274,6 +1462,358 @@ msgstr ""
 #: patterns/page-home.php
 msgctxt "Pattern description"
 msgid "A complete home page built from blocks: hero, features, latest posts, testimonials and a call to action. Use it with the \"Blocks (full width, no title)\" page template."
+msgstr ""
+
+#: patterns/page-portfolio.php
+msgctxt "Pattern title"
+msgid "Portfolio homepage"
+msgstr ""
+
+#: patterns/page-portfolio.php
+msgctxt "Pattern description"
+msgid "A photographer’s portfolio with an expanding gallery, a panoramic print, a profile and recent posts. Use once with the Blocks template."
+msgstr ""
+
+#: patterns/page-portfolio.php:16
+msgid "Search the portfolio"
+msgstr ""
+
+#: patterns/page-portfolio.php:23
+msgid "Sunrise catches the snow on a mountain face above a dark ridge."
+msgstr ""
+
+#: patterns/page-portfolio.php:28
+msgid "Landscape photography"
+msgstr ""
+
+#: patterns/page-portfolio.php:32
+msgid "First light"
+msgstr ""
+
+#: patterns/page-portfolio.php:36
+msgid "A collection of photographs from the high Himalayas to the black beaches of Iceland."
+msgstr ""
+
+#: patterns/page-portfolio.php:41
+msgid "View the work"
+msgstr ""
+
+#: patterns/page-portfolio.php:45
+msgid "About me"
+msgstr ""
+
+#: patterns/page-portfolio.php:54
+msgid "Selected work"
+msgstr ""
+
+#: patterns/page-portfolio.php:58
+msgid "Iceland series"
+msgstr ""
+
+#: patterns/page-portfolio.php:65
+msgid "Surf traces a black beach towards volcanic sea stacks."
+msgstr ""
+
+#: patterns/page-portfolio.php:70
+msgid "The black beach"
+msgstr ""
+
+#: patterns/page-portfolio.php:74
+msgid "South coast"
+msgstr ""
+
+#: patterns/page-portfolio.php:81
+msgid "A shard of clear ice lies on wet black pebbles."
+msgstr ""
+
+#: patterns/page-portfolio.php:86
+msgid "The thaw"
+msgstr ""
+
+#: patterns/page-portfolio.php:90
+msgid "Diamond Beach"
+msgstr ""
+
+#: patterns/page-portfolio.php:99
+msgid "Two hikers cross a steaming Icelandic hillside."
+msgstr ""
+
+#: patterns/page-portfolio.php:104
+msgid "In the steam"
+msgstr ""
+
+#: patterns/page-portfolio.php:108
+msgid "Walking trail"
+msgstr ""
+
+#: patterns/page-portfolio.php:115
+msgid "A red roof and a turf house sit beneath a bare hillside."
+msgstr ""
+
+#: patterns/page-portfolio.php:120
+msgid "Shelter"
+msgstr ""
+
+#: patterns/page-portfolio.php:124
+msgid "Kirkjubæjarklaustur"
+msgstr ""
+
+#: patterns/page-portfolio.php:131
+msgid "Blue ice floats in a lagoon at the foot of snowy peaks."
+msgstr ""
+
+#: patterns/page-portfolio.php:136
+msgid "Drift"
+msgstr ""
+
+#: patterns/page-portfolio.php:140
+msgid "Glacial lagoon"
+msgstr ""
+
+#: patterns/page-portfolio.php:149
+msgid "The pink peaks of Annapurna and a row of dark houses reflect in a still lake."
+msgstr ""
+
+#: patterns/page-portfolio.php:154
+msgid "Annapurna, Nepal"
+msgstr ""
+
+#: patterns/page-portfolio.php:158
+msgid "Panoramic print, 90 × 40 cm"
+msgstr ""
+
+#: patterns/page-portfolio.php:167
+msgid "About the photographer"
+msgstr ""
+
+#: patterns/page-portfolio.php:171
+msgid "An hour before the sun"
+msgstr ""
+
+#: patterns/page-portfolio.php:175
+msgid "I pack in the dark. A flask, two lenses and a strip of tape on the tripod leg to mark the height I used yesterday."
+msgstr ""
+
+#: patterns/page-portfolio.php:179
+msgid "Most of my pictures start with a walk and a pencilled mark on a map. I go back to the same spot until I know where the light will fall."
+msgstr ""
+
+#: patterns/page-portfolio.php:185
+msgid "A photographer looks across Loch Torridon towards the Scottish Highlands."
+msgstr ""
+
+#: patterns/page-portfolio.php:195
+msgid "The print room"
+msgstr ""
+
+#: patterns/page-portfolio.php:199
+msgid "Prints & editions"
+msgstr ""
+
+#: patterns/page-portfolio.php:205
+msgid "Paper and sizes"
+msgstr ""
+
+#: patterns/page-portfolio.php:209
+msgid "Small prints are 30 × 40 cm. Larger pieces come with a white border and a note on where the photograph was made."
+msgstr ""
+
+#: patterns/page-portfolio.php:215
+msgid "Viewing a print"
+msgstr ""
+
+#: patterns/page-portfolio.php:219
+msgid "Visit the studio on the first Saturday of each month to compare papers and see the collection at full size."
+msgstr ""
+
+#: patterns/page-portfolio.php:227
+msgid "Field notes"
+msgstr ""
+
+#: patterns/page-portfolio.php:239
+msgid "Field notes will appear here. For now, explore the photographs above."
+msgstr ""
+
+#: patterns/page-portfolio.php:249
+msgid "Search the journal"
+msgstr ""
+
+#: patterns/page-studio.php
+msgctxt "Pattern title"
+msgid "Studio homepage"
+msgstr ""
+
+#: patterns/page-studio.php
+msgctxt "Pattern description"
+msgid "An interiors practice with a project index, services, a design detail and a studio journal. Use once with the Blocks template."
+msgstr ""
+
+#: patterns/page-studio.php:16
+msgid "Search this site"
+msgstr ""
+
+#: patterns/page-studio.php:25
+msgid "Studio Alder"
+msgstr ""
+
+#: patterns/page-studio.php:31
+msgid "An interior architecture practice working on homes, restaurants and public spaces."
+msgstr ""
+
+#: patterns/page-studio.php:36
+msgid "Explore our services"
+msgstr ""
+
+#: patterns/page-studio.php:40
+msgid "Read the journal"
+msgstr ""
+
+#: patterns/page-studio.php:49
+msgid "A curved oak staircase rises above vivid lounge chairs and a sculpted wall."
+msgstr ""
+
+#: patterns/page-studio.php:54
+msgid "01   Shared spaces"
+msgstr ""
+
+#: patterns/page-studio.php:58
+msgid "Oak, plaster and wool"
+msgstr ""
+
+#: patterns/page-studio.php:66
+msgid "Recent projects"
+msgstr ""
+
+#: patterns/page-studio.php:70
+msgid "Architecture & interiors"
+msgstr ""
+
+#: patterns/page-studio.php:77
+msgid "A white house with deep window openings against a dark blue sky."
+msgstr ""
+
+#: patterns/page-studio.php:81
+msgid "House on a slope"
+msgstr ""
+
+#: patterns/page-studio.php:85
+msgid "Residential · Exterior"
+msgstr ""
+
+#: patterns/page-studio.php:91
+msgid "A sheltered courtyard with pale plaster columns and hanging lamps."
+msgstr ""
+
+#: patterns/page-studio.php:95
+msgid "The inner court"
+msgstr ""
+
+#: patterns/page-studio.php:99
+msgid "Restoration · Guesthouse"
+msgstr ""
+
+#: patterns/page-studio.php:107
+msgid "A curved staircase seen from above in strong afternoon light."
+msgstr ""
+
+#: patterns/page-studio.php:111
+msgid "Stair study"
+msgstr ""
+
+#: patterns/page-studio.php:115
+msgid "Joinery · Public space"
+msgstr ""
+
+#: patterns/page-studio.php:121
+msgid "Sunlight falls on round tables in a wood-panelled dining room."
+msgstr ""
+
+#: patterns/page-studio.php:125
+msgid "Corner dining room"
+msgstr ""
+
+#: patterns/page-studio.php:129
+msgid "Hospitality · Interior"
+msgstr ""
+
+#: patterns/page-studio.php:143
+msgid "We take on a handful of commissions each year, from the fit-out of a single room to the renovation of an entire house."
+msgstr ""
+
+#: patterns/page-studio.php:150
+msgid "Interior architecture"
+msgstr ""
+
+#: patterns/page-studio.php:154
+msgid "Room layouts, planning drawings and lighting studies."
+msgstr ""
+
+#: patterns/page-studio.php:160
+msgid "Furniture & joinery"
+msgstr ""
+
+#: patterns/page-studio.php:164
+msgid "One-off pieces, built-in storage and full-size prototypes."
+msgstr ""
+
+#: patterns/page-studio.php:170
+msgid "On site"
+msgstr ""
+
+#: patterns/page-studio.php:174
+msgid "Working drawings, visits with the trades and final installation."
+msgstr ""
+
+#: patterns/page-studio.php:185
+msgid "Two stools sit at a long window counter in raking light."
+msgstr ""
+
+#: patterns/page-studio.php:191
+msgid "A detail from the studio"
+msgstr ""
+
+#: patterns/page-studio.php:195
+msgid "The window seat"
+msgstr ""
+
+#: patterns/page-studio.php:199
+msgid "A ledge just deep enough for a coffee cup became the busiest part of this room. We tested the height with a plywood offcut and two borrowed stools."
+msgstr ""
+
+#: patterns/page-studio.php:209
+msgid "How we work"
+msgstr ""
+
+#: patterns/page-studio.php:213
+msgid "Bring a floor plan, a few photographs and a list of the things you would keep. Our first meeting takes place in the room itself."
+msgstr ""
+
+#: patterns/page-studio.php:219
+msgid "A hand makes a note on paper beside a sunny window."
+msgstr ""
+
+#: patterns/page-studio.php:225
+msgid "Open desk"
+msgstr ""
+
+#: patterns/page-studio.php:229
+msgid "Each week we set aside an hour to look at early plans. Bring your drawings and a rough idea of the budget."
+msgstr ""
+
+#: patterns/page-studio.php:233
+msgid "Thursdays · 3 to 4 pm"
+msgstr ""
+
+#: patterns/page-studio.php:241
+msgid "Studio journal"
+msgstr ""
+
+#: patterns/page-studio.php:253
+msgid "Our first studio note is on the way."
+msgstr ""
+
+#: patterns/page-studio.php:263
+msgid "Search the archive"
 msgstr ""
 
 #: patterns/testimonials.php
@@ -1346,6 +1886,21 @@ msgstr ""
 
 #: template-parts/content-none.php:44
 msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
+msgstr ""
+
+#: template-parts/searchform.php:15
+msgctxt "label"
+msgid "Search for:"
+msgstr ""
+
+#: template-parts/searchform.php:16
+msgctxt "placeholder"
+msgid "Search &hellip;"
+msgstr ""
+
+#: template-parts/searchform.php:18
+msgctxt "submit button"
+msgid "Search"
 msgstr ""
 
 #: theme.json

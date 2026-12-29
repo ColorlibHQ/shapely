@@ -436,6 +436,24 @@ if ( ! function_exists( 'shapely_customizer' ) ) :
 		);
 
 		$wp_customize->add_setting(
+			'shapely_hide_header_search',
+			array(
+				'default'           => false,
+				'sanitize_callback' => 'shapely_sanitize_checkbox',
+			)
+		);
+
+		$wp_customize->add_control(
+			'shapely_hide_header_search',
+			array(
+				'type'        => 'checkbox',
+				'label'       => esc_html__( 'Hide header search', 'shapely' ),
+				'description' => esc_html__( 'Search blocks and sidebar widgets remain available.', 'shapely' ),
+				'section'     => 'shapely_main_section',
+			)
+		);
+
+		$wp_customize->add_setting(
 			'footer_callout_text',
 			array(
 				'default'           => '',

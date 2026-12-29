@@ -19,4 +19,4 @@ if ( ! defined( 'ABSPATH' ) ) {
  * posts and pages as well.
  */
 $shapely_form = get_search_form( array( 'echo' => false ) );
-echo str_replace( '</form>', '<input type="hidden" name="post_type" value="product" /></form>', $shapely_form ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped by shapely_search_form().
+echo str_replace( '</form>', '<input type="hidden" name="post_type" value="product" /></form>', $shapely_form ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered WordPress search markup with a static product scope.

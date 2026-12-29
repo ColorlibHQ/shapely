@@ -3,8 +3,8 @@ Theme Name: Shapely
 Theme URI: https://colorlib.com/wp/themes/shapely/
 Author: Colorlib
 Author URI: https://colorlib.com
-Description: Shapely is a one-page WordPress theme for business, portfolio and small e-commerce sites. The front page is assembled from widgets, so you can stack parallax sections, a portfolio grid, testimonials, a client logo carousel, a call to action and a contact block in whatever order you need. It also ships conventional blog templates with a choice of left, right, full-width or no sidebar, four footer widget areas, and a social icon menu. WooCommerce and Jetpack are supported, and the theme is translation ready.
-Version: 1.3.9
+Description: Shapely is a one-page WordPress theme for portfolios, businesses, blogs and small shops. Start with a Portfolio, Business or Studio homepage in the block editor, or build a page with Shapely Companion widgets. The block layouts include a photography gallery, project showcases, service descriptions and frequently asked questions. Customize colors, choose a sidebar layout and add a social menu or footer widgets. Shapely supports WooCommerce and Jetpack and is ready for translation.
+Version: 1.4.0
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -1367,6 +1367,24 @@ footer {
  * Blocks template: content at full width with no container, so full-width
  * blocks reach the screen edge. Other blocks keep to the content width.
  */
+/* Account for custom logo sizes when the desktop header becomes fixed. */
+.shapely-blocks #shapely-services,
+.shapely-blocks #shapely-journal {
+  scroll-margin-top: calc(var(--shapely-header-height, 0px) + 16px);
+}
+
+@media (min-width: 992px) {
+  .wp-custom-logo .site-header:not(.mobile-menu) .site-title-container {
+    min-width: 0;
+    max-width: 38%;
+  }
+}
+
+.wp-custom-logo .site-title-container .custom-logo {
+  max-width: 100%;
+  height: auto;
+}
+
 .shapely-blocks .entry-content {
   padding-left: 15px;
   padding-right: 15px;
@@ -2094,6 +2112,19 @@ nav.fixed.scrolled {
   transform: translate3d(0, 0px, 0);
   -webkit-transform: translate3d(0, 0px, 0);
   -moz-transform: translate3d(0, 0px, 0);
+  visibility: visible;
+}
+
+/* With scripting, the button state governs visibility even while hovered. */
+.module.search-widget-handle.search-ready:not(.toggle-search) .function {
+  display: none;
+}
+
+.module.search-widget-handle.search-ready.toggle-search .function,
+.module.search-widget-handle:not(.search-ready):focus-within .function {
+  display: block;
+  opacity: 1;
+  transform: none;
   visibility: visible;
 }
 
@@ -4316,6 +4347,14 @@ input[type='tel']:focus {
   border-color: var(--wp--preset--color--primary, #745cf9);
   box-shadow: none;
   outline: none;
+}
+
+/* Keep keyboard focus visible even where inputs have borderless styling. */
+#shapely-header-search :is(input, button):focus-visible,
+.shapely-blocks .wp-block-search :is(input, button):focus-visible,
+.search-widget-handle > button.search:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
 }
 
 .widget.widget_search input[type='text']:focus + button[type='submit'].searchsubmit,

@@ -2,13 +2,22 @@
 (function ($) {
   // jscs:ignore validateLineBreaks
 
-  let clNav, clNavOuterHeight, windowW, menu, farRight, isOnScreen, difference, videos, recentEntries, searchInterval, shapelyCf, newURL;
+  let clNav, clNavOuterHeight, windowW, menu, farRight, isOnScreen, difference, videos, recentEntries, shapelyCf, newURL;
 
   $(function () {
-    if ('function' === typeof $.fn.imagesLoaded) {
-      $('body').imagesLoaded(function () {
-        $(window).trigger('resize').trigger('scroll');
-      });
+    const refreshLayout = function () {
+      $(window).trigger('resize').trigger('scroll');
+    };
+    if (document.querySelector('.shapely-blocks .shapely-photo')) {
+      // imagesLoaded creates proxy requests for offscreen, lazy-loaded photos.
+      // These frames already reserve space before the images arrive.
+      if ('complete' === document.readyState) {
+        refreshLayout();
+      } else {
+        $(window).one('load', refreshLayout);
+      }
+    } else if ('function' === typeof $.fn.imagesLoaded) {
+      $('body').imagesLoaded(refreshLayout);
     }
 
     $('.shapely-dropdown').on('click', function (evt) {
@@ -108,16 +117,28 @@
     if (window.ShapelyAdminObject && '1' === String(ShapelyAdminObject.sticky_header)) {
       // Fix nav to top while scrolling
       clNav = $('body .nav-container nav:first');
-      clNavOuterHeight = $('body .nav-container nav:first').outerHeight();
-      windowW = $(window).width();
+      const blockPage = document.querySelector('.shapely-blocks');
+      function measureNav() {
+        clNavOuterHeight = clNav.outerHeight();
+        windowW = $(window).width();
+        if (blockPage) {
+          // Reserve the space the header leaves and expose its actual height to anchors.
+          const height = windowW > 991 ? clNavOuterHeight + 'px' : '';
+          clNav.parent().css('min-height', height);
+          blockPage.style.setProperty('--shapely-header-height', height);
+        }
+      }
+      measureNav();
+      if (blockPage && window.ResizeObserver && clNav.length) {
+        new window.ResizeObserver(measureNav).observe(clNav[0]);
+      }
       if (windowW > 991) {
         window.addEventListener('scroll', updateNav, false);
         updateNav();
       }
 
       $(window).on('resize', function () {
-        windowW = $(window).width();
-        clNavOuterHeight = clNav.outerHeight();
+        measureNav();
         if (windowW < 992) {
           clNav.removeClass('fixed scrolled outOfSight');
         } else {
@@ -153,17 +174,68 @@
       $(window).trigger('resize').trigger('scroll');
     });
 
-    $('.module.widget-handle').on('click', function () {
-      $(this).toggleClass('toggle-search');
-      $(this).children('.search').attr('aria-expanded', $(this).hasClass('toggle-search') ? 'true' : 'false');
-      $(window).trigger('resize').trigger('scroll');
-    });
-
-    $('.search-widget-handle .search-form input').on('click', function (e) {
-      if (!e) {
-        e = window.event;
+    // Limit the disclosure to its own button. A mobile menu click or a
+    // click in the search form must never toggle the panel.
+    $('.search-widget-handle').each(function () {
+      const $handle = $(this);
+      const $trigger = $handle.children('button.search');
+      if (!$trigger.length) {
+        return;
       }
-      e.stopPropagation();
+
+      let pinned = false;
+      function display(open) {
+        $handle.toggleClass('toggle-search', open);
+        $trigger.attr('aria-expanded', open ? 'true' : 'false');
+        if (!open) {
+          pinned = false;
+        }
+      }
+
+      $handle.addClass('search-ready');
+      $trigger.on('click', function () {
+        pinned = !pinned;
+        display(pinned);
+        $(window).trigger('resize').trigger('scroll');
+      });
+      $handle.on('mouseenter', function () {
+        if (window.matchMedia('(hover: hover) and (min-width: 992px)').matches) {
+          display(true);
+        }
+      });
+      $handle.on('mouseleave', function () {
+        if (!this.contains(document.activeElement)) {
+          display(false);
+        }
+      });
+      // WebKit can blur the field before a tap reaches the submit button.
+      // Keep focus inside the disclosure and leave the native click intact.
+      $handle.on('mousedown', 'button, input[type="submit"], input[type="image"]', function (event) {
+        if (event.button === 0) {
+          event.preventDefault();
+          this.focus({ preventScroll: true });
+        }
+      });
+      $(document).on('pointerdown click', function (event) {
+        if ($handle.hasClass('toggle-search') && !$handle[0].contains(event.target)) {
+          display(false);
+        }
+      });
+      $handle.on('focusout', function (event) {
+        if (!this.contains(event.relatedTarget)) {
+          display(false);
+        }
+      });
+      $handle.on('keydown', function (event) {
+        if (event.key === 'Escape' && $handle.hasClass('toggle-search')) {
+          event.preventDefault();
+          display(false);
+          $trigger.trigger('focus');
+        }
+      });
+      $('.mobile-toggle').on('click', function () {
+        display(false);
+      });
     });
 
     // Image Sliders. FlexSlider is optional -- a blocked or failed script
@@ -442,28 +514,6 @@
         });
       });
     } // End
-
-    // Keep the header search panel open while any control inside it has focus.
-    // These handlers used to target #s / #searchsubmit, ids the search form has
-    // never rendered, so the panel closed the moment the field was focused.
-    // The timer is a one-shot setTimeout: the old setInterval was never cleared
-    // unless the submit button happened to receive focus.
-    $('#masthead .function').on('focusin', function () {
-      clearTimeout(searchInterval);
-      $(this).addClass('active');
-    });
-
-    $('#masthead .function').on('focusout', function () {
-      let $panel = $(this);
-      clearTimeout(searchInterval);
-      searchInterval = setTimeout(function () {
-        // Only close once focus has genuinely left the panel, not while it is
-        // moving from the input to the submit button.
-        if (!$panel.find(':focus').length) {
-          $panel.removeClass('active');
-        }
-      }, 150);
-    });
 
     // Check if is a contact form 7 with parallax background
     shapelyCf = $('.contact-section.image-bg .wpcf7');
